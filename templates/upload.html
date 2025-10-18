@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>Upload - Car Price Prediction</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Favicon -->
+    <link href="{{ url_for('static', filename='img/favicon.ico') }}" rel="icon">
+
+    <!-- Fonts & CSS -->
+    <link href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="{{ url_for('static', filename='lib/owlcarousel/assets/owl.carousel.min.css') }}" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/car3.css') }}" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Navbar Start -->
+    <div class="container-fluid p-0">
+        <nav class="navbar navbar-expand-lg bg-white navbar-light py-3 px-lg-5">
+            <a href="{{ url_for('first') }}" class="navbar-brand">
+                <h1 class="m-0 text-uppercase text-primary">Car Prices</h1>
+            </a>
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarCollapse">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-between px-lg-3" id="navbarCollapse">
+                <div class="navbar-nav mx-auto py-0">
+                    <a href="{{ url_for('first') }}" class="nav-item nav-link">Home</a>
+                    <a href="{{ url_for('login') }}" class="nav-item nav-link">Login</a>
+                    <a href="{{ url_for('upload') }}" class="nav-item nav-link active">Upload</a>
+                </div>
+            </div>
+        </nav>
+    </div>
+    <!-- Navbar End -->
+
+    <!-- Header -->
+    <div class="jumbotron jumbotron-fluid page-header position-relative overlay-bottom mb-5">
+        <div class="container text-center py-5">
+            <h1 class="text-white mt-4 mb-4">Upload Dataset</h1>
+        </div>
+    </div>
+
+    <!-- Upload Form -->
+    <div class="container py-5">
+        <h2 class="text-center mb-4">Upload CSV Dataset</h2>
+        <div class="row justify-content-center">
+            <form action="{{ url_for('preview') }}" method="POST" enctype="multipart/form-data" style="width: 50%;">
+                <div class="form-group">
+                    <input type="file" name="datasetfile" class="form-control-file" required>
+                </div>
+                <div class="form-group text-center">
+                    <input type="submit" class="btn btn-primary" value="Upload">
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="container-fluid bg-dark text-white-50 border-top py-4 mt-5">
+        <div class="container text-center">
+            <p class="mb-0">Car Price Predictor &copy; 2025</p>
+        </div>
+    </div>
+
+    <!-- JS Libraries -->
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ url_for('static', filename='lib/easing/easing.min.js') }}"></script>
+    <script src="{{ url_for('static', filename='lib/waypoints/waypoints.min.js') }}"></script>
+    <script src="{{ url_for('static', filename='lib/counterup/counterup.min.js') }}"></script>
+    <script src="{{ url_for('static', filename='lib/owlcarousel/owl.carousel.min.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+
+</html>

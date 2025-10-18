@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>Car Price Prediction - Login</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+
+    <!-- Google Fonts & Bootstrap -->
+    <link href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet"> 
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="{{ url_for('static', filename='lib/owlcarousel/assets/owl.carousel.min.css') }}" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/car.css') }}" rel="stylesheet">
+
+    <style>
+        body {
+            background: url("{{ url_for('static', filename='img/car9.jpg') }}") no-repeat center center fixed;
+            background-size: cover;
+            min-height: 100vh;
+        }
+        .login-box {
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 12px;
+            max-width: 400px;
+            margin: auto;
+            margin-top: 100px;
+            box-shadow: 0 0 10px #00000050;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <div class="container-fluid p-0">
+        <nav class="navbar navbar-expand-lg bg-white navbar-light py-3 py-lg-0 px-lg-5">
+            <a href="{{ url_for('first') }}" class="navbar-brand ml-lg-3">
+                <h1 class="m-0 text-uppercase text-primary">Car Prices</h1>
+            </a>
+            <div class="collapse navbar-collapse justify-content-between px-lg-3" id="navbarCollapse">
+                <div class="navbar-nav mx-auto py-0">
+                    <a href="{{ url_for('first') }}" class="nav-item nav-link active">Home</a>
+                    <a href="{{ url_for('login') }}" class="nav-item nav-link">Login</a>
+                    {% with messages = get_flashed_messages(with_categories=true) %}
+                      {% if messages %}
+                        <div class="container mt-3">
+                          {% for category, message in messages %}
+                            <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+                              {{ message }}
+                              <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                                <span aria-hidden="true">&times;</span>
+                              </button>
+                            </div>
+                          {% endfor %}
+                        </div>
+                      {% endif %}
+                    {% endwith %}
+                </div>
+            </div>
+        </nav>
+    </div>
+
+    <!-- Login Form -->
+    <div class="container">
+        <div class="login-box">
+            <h3 class="text-center mb-4">Login</h3>
+
+            {% if error %}
+                <div class="alert alert-danger">{{ error }}</div>
+            {% endif %}
+
+            <form method="POST" action="{{ url_for('login') }}">
+                <!-- Username -->
+                <div class="form-group mb-3">
+                    <label for="username"><b>Username</b></label>
+                    <input type="text" id="username" name="username" class="form-control" 
+                           pattern="[A-Za-z]+" 
+                           title="Username must contain only letters (no numbers or special characters)" 
+                           required>
+                </div>
+
+                <!-- Password -->
+                <div class="form-group mb-4">
+                    <label for="password"><b>Password</b></label>
+                    <input type="password" id="password" name="password" class="form-control" 
+                           pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&]).{8,}" 
+                           title="Password must be at least 8 characters long and include uppercase, lowercase, number, and special character"
+                           required>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100">Login</button>
+            </form>
+
+            <p class="text-center mt-3">Don't have an account? 
+                <a href="{{ url_for('register') }}">Register here</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

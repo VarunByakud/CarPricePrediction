@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit User - Admin</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <style>
+        body {
+            background-color: #f4f6f9;
+        }
+        .edit-form {
+            background: #fff;
+            padding: 30px;
+            margin-top: 60px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px #00000030;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+    </style>
+</head>
+<body>
+
+<div class="edit-form">
+    <h3 class="text-center mb-4">Edit User Details</h3>
+    <form method="POST">
+        <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" name="fullname" class="form-control" value="{{ user[1] }}" required>
+        </div>
+        <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" name="email" class="form-control" value="{{ user[2] }}" required>
+        </div>
+        <div class="form-group">
+            <label>Phone Number</label>
+            <input type="text" name="phone" class="form-control" value="{{ user[3] }}" required>
+        </div>
+        <div class="form-group">
+            <label>Username</label>
+            <input type="text" name="username" class="form-control" value="{{ user[4] }}" required>
+        </div>
+        <div class="form-group">
+            <label>Password</label>
+            <input type="text" name="password" class="form-control" value="{{ user[5] }}" required>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Update</button>
+        <a href="{{ url_for('admin_dashboard') }}" class="btn btn-secondary btn-block mt-2">Cancel</a>
+    </form>
+</div>
+
+</body>
+</html>

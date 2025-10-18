@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>About - Car Price Prediction</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <link href="{{ url_for('static', filename='img/favicon.ico') }}" rel="icon">
+    <link href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+    <link href="{{ url_for('static', filename='lib/owlcarousel/assets/owl.carousel.min.css') }}" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/car5.css') }}" rel="stylesheet">
+
+    <style>
+        /* Hover Effects */
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease-in-out;
+        }
+
+        .feature-card i {
+            transition: color 0.3s, transform 0.3s;
+        }
+
+        .feature-card:hover i {
+            color: #007bff;
+            transform: scale(1.2);
+        }
+
+        .highlight-card:hover img {
+            transform: scale(1.05);
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .highlight-card h6 {
+            transition: color 0.3s;
+        }
+
+        .highlight-card:hover h6 {
+            color: #007bff;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navbar -->
+    <div class="container-fluid p-0">
+        <a href="{{ url_for('first') }}" class="navbar-brand">
+            <h1 class="m-0 text-uppercase text-primary">Car Prices</h1>
+        </a>
+        <div class="collapse navbar-collapse justify-content-between px-lg-3" id="navbarCollapse">
+            <a href="{{ url_for('first') }}" class="nav-item nav-link">Home</a>
+            <a href="{{ url_for('login') }}" class="nav-item nav-link">Login</a>
+            <a href="{{ url_for('upload') }}" class="nav-item nav-link">Upload</a>
+            <a href="{{ url_for('index') }}" class="nav-item nav-link">Prediction</a>
+            <a href="{{ url_for('performance') }}" class="nav-item nav-link">Performance</a>
+            <a href="{{ url_for('about') }}" class="nav-item nav-link active">About</a>
+            <a href="{{ url_for('logout') }}" class="nav-item nav-link">Logout</a>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <div class="jumbotron jumbotron-fluid page-header position-relative overlay-bottom mb-5" 
+         style="background-image: url('{{ url_for('static', filename='img/car-bg.jpg') }}'); background-size: cover;">
+        <div class="container text-center py-5">
+            <h1 class="text-white mt-4 mb-4">About Car Price Prediction</h1>
+            <h2 class="text-white">Machine Learning Based Car Price Estimator</h2>
+        </div>
+    </div>
+
+    <!-- About Content -->
+    <div class="container py-5">
+        <div class="row mb-5">
+            <div class="col-md-6">
+                <img src="{{ url_for('static', filename='img/car5.jpg') }}" class="img-fluid rounded shadow" alt="Car Prediction">
+            </div>
+            <div class="col-md-6">
+                <h3>About This Project</h3>
+                <p>This Car Price Prediction system uses advanced Machine Learning algorithms to accurately estimate the price of cars based on their features including year, mileage, fuel type, transmission, ownership, and more.</p>
+                <p>The system is built with <strong>Flask, SQLite, and Python ML models</strong>. It allows users to predict car prices, upload datasets, view performance metrics, and export reports in Excel or PDF formats.</p>
+                <p>Designed for both users and admins, it includes user authentication, admin management, and data visualization for model evaluation.</p>
+                <a href="{{ url_for('first') }}" class="btn btn-primary mt-3">Go Back Home</a>
+            </div>
+        </div>
+
+        <!-- Project Features Section -->
+        <div class="row mb-5">
+            <div class="col-12 text-center mb-4">
+                <h3>Project Features</h3>
+                <p class="text-muted">What makes this Car Price Prediction system stand out</p>
+            </div>
+            <div class="col-md-4 text-center mb-3">
+                <div class="feature-card p-3 rounded shadow">
+                    <i class="fas fa-car fa-3x text-primary mb-3"></i>
+                    <h5>Accurate Predictions</h5>
+                    <p>Predict car prices with high accuracy using a trained ML model.</p>
+                </div>
+            </div>
+            <div class="col-md-4 text-center mb-3">
+                <div class="feature-card p-3 rounded shadow">
+                    <i class="fas fa-chart-line fa-3x text-primary mb-3"></i>
+                    <h5>Performance Analysis</h5>
+                    <p>Visualize model performance with metrics and scatter plots.</p>
+                </div>
+            </div>
+            <div class="col-md-4 text-center mb-3">
+                <div class="feature-card p-3 rounded shadow">
+                    <i class="fas fa-file-export fa-3x text-primary mb-3"></i>
+                    <h5>Export Reports</h5>
+                    <p>Download Excel and PDF reports for prediction and performance data.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Car Highlights Section -->
+        <div class="container my-5">
+            <div class="text-center mb-4">
+                <h3>Car Price Predictor Highlights</h3>
+                <p class="text-muted">Discover the key features of our prediction system</p>
+            </div>
+            <div class="row text-center">
+                <div class="col-md-3 mb-4 highlight-card">
+                    <img src="{{ url_for('static', filename='img/car1.jpg') }}" class="img-fluid mb-2 rounded shadow" alt="Feature 1">
+                    <h6>Accurate Predictions</h6>
+                    <p class="text-muted">State-of-the-art ML model ensures precise price predictions for any car.</p>
+                </div>
+                <div class="col-md-3 mb-4 highlight-card">
+                    <img src="{{ url_for('static', filename='img/car2.jpg') }}" class="img-fluid mb-2 rounded shadow" alt="Feature 2">
+                    <h6>Easy Upload</h6>
+                    <p class="text-muted">Upload your car dataset and get predictions in seconds.</p>
+                </div>
+                <div class="col-md-3 mb-4 highlight-card">
+                    <img src="{{ url_for('static', filename='img/car3.jpg') }}" class="img-fluid mb-2 rounded shadow" alt="Feature 3">
+                    <h6>Performance Metrics</h6>
+                    <p class="text-muted">Check R², MAE, RMSE, and other metrics to evaluate model accuracy.</p>
+                </div>
+                <div class="col-md-3 mb-4 highlight-card">
+                    <img src="{{ url_for('static', filename='img/car4.jpg') }}" class="img-fluid mb-2 rounded shadow" alt="Feature 4">
+                    <h6>Download Reports</h6>
+                    <p class="text-muted">Export predictions or performance reports in Excel or PDF format.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="container-fluid bg-dark text-white-50 border-top py-4 mt-5">
+        <div class="container text-center">
+            <p class="mb-0">Car Price Predictor © 2025</p>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="{{ url_for('static', filename='lib/easing/easing.min.js') }}"></script>
+    <script src="{{ url_for('static', filename='lib/waypoints/waypoints.min.js') }}"></script>
+    <script src="{{ url_for('static', filename='lib/counterup/counterup.min.js') }}"></script>
+    <script src="{{ url_for('static', filename='lib/owlcarousel/owl.carousel.min.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
